@@ -1,28 +1,28 @@
 import { getUsers } from "./users.js";
 import { getPosts } from "./posts.js";
 import { renderusers, renderposts } from "./ui.js";
+import { filterusers, sortusers } from "./filter.js";
 
 const users = await getUsers();
 const select = document.getElementById("sort");
+const search = document.getElementById("search");
 
 async function showposts(id, list) {
     const posts = await getPosts(id);
     renderposts(posts, list);
 }
 
-function sortusers() {
-    if (select.value === "name") {
-        users.sort((a, b) => a.name.localeCompare(b.name));
-    } else {
-        users.sort((a, b) => a.address.city.localeCompare(b.address.city));
-    }
+function update() {
+    const filtered = filterusers(users, search.value);
+    const sorted = sortusers(filtered, select.value);
 
-    renderusers(users, showposts);
+    renderusers(sorted, showposts);
 }
 
-select.onchange = sortusers;
+select.onchange = update;
+search.oninput = update;
 
-sortusers();
+update();
 
 // ui.js should only display data.
 // separating fetch and localStorage makes the code easier to maintain and test.
