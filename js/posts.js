@@ -7,7 +7,7 @@ export async function getPosts(userid) {
     }
 
     const res = await fetch(
-        `https://jsonplaceholder.typicode.com/posts?userId=${userid}`
+        `https://jsonplaceholder.typicode.com/posts?userId=${userid}`,
     );
 
     const posts = await res.json();

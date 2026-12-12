@@ -4,7 +4,7 @@ import { filterusers, sortusers } from "../js/filter.js";
 
 const users = [
     { name: "shebnem", address: { city: "gence" } },
-    { name: "mehemmed", address: { city: "baki" } }
+    { name: "mehemmed", address: { city: "baki" } },
 ];
 
 test("filter by name", () => {

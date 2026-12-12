@@ -1,9 +1,10 @@
 export function filterusers(users, query) {
     query = query.toLowerCase().trim();
 
-    return users.filter(user =>
-        user.name.toLowerCase().includes(query) ||
-        user.address.city.toLowerCase().includes(query)
+    return users.filter(
+        (user) =>
+            user.name.toLowerCase().includes(query) ||
+            user.address.city.toLowerCase().includes(query),
     );
 }
 
